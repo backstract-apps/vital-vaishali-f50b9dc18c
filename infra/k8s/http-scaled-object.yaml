@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: vital-vaishali-f50b9dc18c-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-3cbac9-coll-a7c8b6bb6ca54bbfbf704ea67c396077/ # e.g. /infallible-naveen-... vital-vaishali-f50b9dc18c/
+  scaleTargetRef:
+    name: vital-vaishali-f50b9dc18c-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: vital-vaishali-f50b9dc18c-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

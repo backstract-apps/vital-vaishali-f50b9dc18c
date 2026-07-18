@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: vital-vaishali-f50b9dc18c-route
+  namespace: apps-prod
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /ap-northeast-2-backstractelb-3cbac9-coll-a7c8b6bb6ca54bbfbf704ea67c396077
+      backendRefs:
+        - name: vital-vaishali-f50b9dc18c-srv
+          port: 80
